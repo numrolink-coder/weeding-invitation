@@ -1,0 +1,6 @@
+{
+  "name": "Maaz & Alina · Wedding Invitation",
+  "description": "Reusable editorial wedding invitation for Maaz & Alina with Dual-Event and Walima-Only modes, sealed envelope reveal, felt-piano audio, and live host customizer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
