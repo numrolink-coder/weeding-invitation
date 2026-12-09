@@ -57,8 +57,8 @@ export const EnvelopeOpener: React.FC<EnvelopeOpenerProps> = ({
             className="seal-btn mt-4 sm:mt-11 cursor-pointer rounded-full focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#231D18]"
           >
             <WaxSealEmblem
-              groomInitial={(groom.trim()[0] || 'M').toUpperCase()}
-              brideInitial={(bride.trim()[0] || 'A').toUpperCase()}
+              groomInitial={(groom.trim()[0] || 'A').toUpperCase()}
+              brideInitial={bride.trim() ? bride.trim()[0].toUpperCase() : ''}
             />
           </button>
           <p className="tap-prompt caps-tracked tiny-label select-none">tap to open</p>
@@ -66,7 +66,13 @@ export const EnvelopeOpener: React.FC<EnvelopeOpenerProps> = ({
 
         <p className="opener-foot caps-tracked tiny-label fixed inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+20px)] sm:bottom-[calc(env(safe-area-inset-bottom)+28px)] px-4 text-center break-words">
           <span className="block sm:inline leading-relaxed sm:leading-normal">
-            {groom} <span className="amp-editorial !text-[1em]">&amp;</span> {bride}
+            {bride.trim() ? (
+              <>
+                {groom} <span className="amp-editorial !text-[1em]">&amp;</span> {bride}
+              </>
+            ) : (
+              groom
+            )}
           </span>
           <span className="hidden sm:inline" aria-hidden="true">
             &nbsp;&nbsp;·&nbsp;&nbsp;

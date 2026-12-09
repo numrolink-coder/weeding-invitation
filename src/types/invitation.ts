@@ -50,6 +50,8 @@ export interface WeddingEventConfig {
   mapsLink?: string;
   mapQuery: string;
   inviteLine: string;
+  heroHost?: string;
+  heroSubtitle?: string;
   dayIntroNames?: string;
   after?: string;
   heroImage: string;
@@ -96,7 +98,7 @@ export interface InvitationConfig {
 }
 
 export const GENERATED_ASSETS = {
-  baratHero: '/assets/aistudio/Header_Image_ca0dbfa0.jfif',
+  baratHero: '/assets/aistudio/image_bd673e22.png',
   walimaHero: '/src/assets/images/hero_walima_sunset_1796581665457.jpg',
   storyOne: '/assets/aistudio/our_story_33660884.jfif',
   storyTwo: '/assets/aistudio/chapter_two_b127597b.jfif',
@@ -135,25 +137,25 @@ const DEFAULT_FAMILIES_BLESSING: FamiliesBlessing = {
     'May Allah bless you both, shower His blessings upon you, and unite you in goodness.',
   message:
     'With grateful hearts and the blessings of Allah, our families warmly invite you to share in the joy of this union. Your presence and your duas mean the world to us.',
-  signoff: 'The families of Asfand & Anum',
+  signoff: 'The family of Ahmad Asfand Yar',
 };
 
 export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
   groom: 'Ahmad Asfand Yar',
-  bride: 'Anum Khattak',
-  footerName: 'Asfand Yar & Anum Khattak',
+  bride: '',
+  footerName: 'Ahmad Asfand Yar',
   nameFont: 'cormorant-italic',
   hashtag: "#Ahmad'sWedding",
   musicUrl: '',
   footerPhoto: GENERATED_ASSETS.familyFooter,
-  footerPhotoAlt: 'The families of Asfand and Anum',
+  footerPhotoAlt: 'The family of Ahmad Asfand Yar',
   events: {
     barat: {
       label: 'Mehndi',
       urdu: '',
       groom: 'Ahmad Asfand Yar',
-      bride: 'Anum Khattak',
-      footerName: 'Asfand Yar & Anum Khattak',
+      bride: '',
+      footerName: 'Mrs. Ajmal Khattak & Family',
       hashtag: "#Ahmad'sWedding",
       nameFont: 'cormorant-italic',
       start: '2026-12-28T19:00:00+05:00',
@@ -164,15 +166,19 @@ export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
       address: 'Multan',
       mapsLink: '',
       mapQuery: '271E, P.S.I.C, Multan',
-      inviteLine: 'invite you to join them on their',
+      inviteLine: 'invites you to join his',
+      heroHost: 'Mrs. Ajmal Khattak',
+      heroSubtitle: 'Cordially invites you to the Mehndi of her beloved Son',
+      dayIntroNames: 'Ahmad Asfand Yar',
       after: 'reception to follow',
       heroImage: GENERATED_ASSETS.baratHero,
-      heroAlt: 'Ahmad Asfand Yar and Anum Khattak in the garden',
+      heroAlt: 'Ahmad Asfand Yar in the garden',
       story: DEFAULT_STORY_CHAPTERS.map((chapter) => ({ ...chapter })),
       footerPhoto: GENERATED_ASSETS.familyFooter,
-      footerPhotoAlt: 'The families of Asfand and Anum',
+      footerPhotoAlt: 'The family of Ahmad Asfand Yar',
       families: {
         ...DEFAULT_FAMILIES_BLESSING,
+        signoff: 'The Family Of Mrs. Ajmal Khattak',
       },
       contact: {
         name: 'Javed Ahmad',
@@ -190,18 +196,18 @@ export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
       ],
       timeline: [
         {
-          time: '7:00 PM',
-          title: 'Dinner',
-          note: '',
-        },
-        {
-          time: '7:30 PM',
+          time: '07:00 PM',
           title: 'Celebration',
           note: '',
         },
         {
-          time: '8:00 PM',
+          time: '7:30 PM',
           title: 'Rasm-e-Hina',
+          note: '',
+        },
+        {
+          time: '8:00 PM',
+          title: 'Dinner',
           note: '',
         },
       ],
@@ -211,7 +217,7 @@ export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
       urdu: '',
       groom: 'Ahmad Asfand Yar',
       bride: 'D/O Mushtaq Hussain',
-      footerName: 'Ahmad Asfand Yar & D/O Mushtaq',
+      footerName: 'Mrs. Ajmal Khattak & Family',
       hashtag: "#Ahmad'sWedding",
       nameFont: 'cormorant-italic',
       start: '2026-12-30T19:00:00+05:00',
@@ -223,6 +229,8 @@ export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
       mapsLink: '',
       mapQuery: 'The Imperial by Grand Marquee, Multan',
       inviteLine: 'request the pleasure of your company at their',
+      heroHost: 'Mrs. Ajmal Khattak',
+      heroSubtitle: 'Cordially invites you to the Walima Reception of her beloved Son',
       dayIntroNames: 'Ahmad Asfand Yar',
       after: '',
       heroImage: '',
@@ -232,7 +240,7 @@ export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
       footerPhotoAlt: '',
       families: {
         ...DEFAULT_FAMILIES_BLESSING,
-        signoff: 'The family of Ahmad Asfand Yar',
+        signoff: 'The Family of Mrs. Ajmal Khattak',
       },
       faq: [
         {

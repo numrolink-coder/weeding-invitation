@@ -178,7 +178,8 @@ export function triggerAddToCalendar(
   groom: string,
   bride: string,
 ): void {
-  const title = `${groom} & ${bride} · ${event.label}`;
+  const coupleLabel = bride.trim() ? `${groom} & ${bride}` : groom;
+  const title = `${coupleLabel} · ${event.label}`;
   const stamp = (iso: string) =>
     new Date(iso)
       .toISOString()

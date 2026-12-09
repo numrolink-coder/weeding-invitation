@@ -276,8 +276,8 @@ export function WeddingInvitation({
   }, [activeEvent, mode, config.events[activeEvent].timeline.length, openerPhase, reduceMotion]);
 
   const currentEvent = config.events[activeEvent];
-  const currentGroom = (currentEvent.groom ?? config.groom).trim() || config.groom;
-  const currentBride = (currentEvent.bride ?? config.bride).trim() || config.bride;
+  const currentGroom = (currentEvent.groom !== undefined ? currentEvent.groom : config.groom).trim();
+  const currentBride = (currentEvent.bride !== undefined ? currentEvent.bride : config.bride).trim();
   const activeStory =
     currentEvent.story !== undefined ? currentEvent.story : config.story;
   const hasProgramme = currentEvent.timeline.length >= 3;

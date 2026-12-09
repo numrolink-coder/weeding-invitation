@@ -386,9 +386,9 @@ export const DriftingPetals: React.FC<{ count: number }> = ({ count }) => (
   </div>
 );
 
-export const WaxSealEmblem: React.FC<{ groomInitial: string; brideInitial: string }> = ({
+export const WaxSealEmblem: React.FC<{ groomInitial: string; brideInitial?: string }> = ({
   groomInitial,
-  brideInitial,
+  brideInitial = '',
 }) => (
   <svg viewBox="0 0 200 200" className="seal-svg h-full w-full block" aria-hidden="true">
     <defs>
@@ -418,7 +418,7 @@ export const WaxSealEmblem: React.FC<{ groomInitial: string; brideInitial: strin
     <circle cx="100" cy="100" r="60" fill="none" stroke="#F4DFA8" strokeOpacity="0.4" strokeWidth="1" />
     <text
       x="100"
-      y="112"
+      y={brideInitial ? '112' : '117'}
       textAnchor="middle"
       fill="#F7E8C3"
       fillOpacity="0.92"
@@ -426,11 +426,17 @@ export const WaxSealEmblem: React.FC<{ groomInitial: string; brideInitial: strin
         fontFamily: 'var(--serif)',
         fontStyle: 'italic',
         fontWeight: 500,
-        fontSize: '42px',
+        fontSize: brideInitial ? '42px' : '54px',
         letterSpacing: '0.04em',
       }}
     >
-      {groomInitial}&amp;{brideInitial}
+      {brideInitial ? (
+        <>
+          {groomInitial}&amp;{brideInitial}
+        </>
+      ) : (
+        groomInitial
+      )}
     </text>
   </svg>
 );

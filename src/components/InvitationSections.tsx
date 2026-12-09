@@ -119,8 +119,8 @@ export const InvitationTopbar: React.FC<{
   onSelectEvent,
   onToggleAudio,
 }) => {
-  const monogram = `${(groom.trim()[0] || 'M').toUpperCase()}&${(bride.trim()[0] || 'A').toUpperCase()}`;
-  const [gInit, bInit] = monogram.split('&');
+  const gInit = (groom.trim()[0] || 'A').toUpperCase();
+  const bInit = bride.trim() ? bride.trim()[0].toUpperCase() : '';
 
   return (
     <nav
@@ -170,8 +170,12 @@ export const InvitationTopbar: React.FC<{
       ) : (
         <div className="glass-pill pointer-events-auto rounded-full px-6 py-1.5 font-name-display text-[26px] leading-[1.35]">
           {gInit}
-          <small className="text-[0.8em]">&amp;</small>
-          {bInit}
+          {bInit && (
+            <>
+              <small className="text-[0.8em]">&amp;</small>
+              {bInit}
+            </>
+          )}
         </div>
       )}
 
@@ -221,8 +225,8 @@ export const HeroSection: React.FC<{
 
   const isOpen = openerPhase === 'open' || openerPhase === 'grow' || openerPhase === 'rise';
 
-  const currentGroom = (current.groom ?? groom).trim() || groom;
-  const currentBride = (current.bride ?? bride).trim() || bride;
+  const currentGroom = (current.groom !== undefined ? current.groom : groom).trim();
+  const currentBride = (current.bride !== undefined ? current.bride : bride).trim();
 
   return (
     <header
@@ -234,8 +238,8 @@ export const HeroSection: React.FC<{
           {visibleEvents.map((key) => {
             const ev = events[key];
             if (!ev.heroImage) return null;
-            const evGroom = (ev.groom ?? groom).trim() || groom;
-            const evBride = (ev.bride ?? bride).trim() || bride;
+            const evGroom = (ev.groom !== undefined ? ev.groom : groom).trim();
+            const evBride = (ev.bride !== undefined ? ev.bride : bride).trim();
             const isActive = activeEvent === key;
             return (
               <div
@@ -251,9 +255,11 @@ export const HeroSection: React.FC<{
                   src={ev.heroImage}
                   alt={ev.heroAlt}
                   loading="eager"
-                  fallbackTitle={`${evGroom} & ${evBride}`}
+                  fallbackTitle={evBride ? `${evGroom} & ${evBride}` : evGroom}
                   className={`hero-img ${
-                    key === 'barat' ? 'object-[68%_45%] sm:object-[50%_50%]' : 'object-[36%_50%]'
+                    key === 'barat'
+                      ? 'object-[90%_22%] sm:object-[88%_22%] lg:object-[82%_22%]'
+                      : 'object-[36%_50%]'
                   }`}
                 />
               </div>
@@ -271,28 +277,53 @@ export const HeroSection: React.FC<{
           />
 
           <div
-            className={`hero-text-shadow absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+80px)] sm:bottom-[calc(env(safe-area-inset-bottom)+64px)] px-4 sm:px-5 text-center transition-opacity duration-[1400ms] ${
+            className={`hero-text-shadow absolute inset-x-0 bottom-[calc(env(safe-area-inset-bottom)+72px)] sm:bottom-[calc(env(safe-area-inset-bottom)+64px)] px-4 sm:px-5 text-center transition-opacity duration-[1400ms] ${
               isOpen ? 'opacity-100 delay-[900ms]' : 'opacity-0'
             } ${activeEvent === 'barat' ? 'hero-text-barat' : 'hero-text-walima'}`}
             style={{
               transform: `translate3d(0, ${(scrollY * 0.12).toFixed(1)}px, 0)`,
             }}
           >
-            <p className="caps-tracked tiny-label inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[11px] sm:text-[13px] md:text-[14px] font-medium tracking-[0.2em] sm:tracking-[0.26em] text-[#FBF6EC]">
-              <span>You are invited to the {current.label}</span>
+            <p
+              className={`inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[#FFFDF8] ${
+                current.heroSubtitle
+                  ? ''
+                  : 'caps-tracked tiny-label text-[11px] sm:text-[13px] md:text-[14px] font-medium tracking-[0.2em] sm:tracking-[0.26em]'
+              }`}
+            >
+              <span
+                className={
+                  current.heroSubtitle
+                    ? 'block font-sans-label font-medium normal-case text-[13.5px] sm:text-[15.5px] md:text-[16.5px] leading-[1.55] tracking-[0.04em] text-[#FFF9EE] [text-shadow:0_1px_2px_rgba(0,0,0,0.95),0_2px_10px_rgba(0,0,0,0.85),0_4px_22px_rgba(0,0,0,0.68)]'
+                    : ''
+                }
+              >
+                {current.heroHost && (
+                  <strong className="mb-1 block font-bold tracking-[0.03em] text-[#FFFFFF] text-[16px] sm:text-[19px] md:text-[21px]">
+                    {current.heroHost}
+                  </strong>
+                )}
+                {current.heroSubtitle || `You are invited to the ${current.label}`}
+              </span>
               {current.urdu && (
                 <span lang="ur" className="pt-1.5 text-[15px] tracking-normal text-[#FBF6EC]">
                   {current.urdu}
                 </span>
               )}
             </p>
-            <h1 className="hero-names-stacked mt-3 flex max-w-full flex-col items-center text-center font-name-display text-[clamp(26px,6.8vw,64px)] leading-[1.18] px-2">
-              <span className="max-w-full break-words">{currentGroom}</span>
-              <span className="amp-editorial my-0.5 block !text-[0.68em] leading-none" aria-hidden="true">
-                &amp;
+            <h1 className="hero-names-stacked mt-2.5 sm:mt-3 flex max-w-full flex-col items-center text-center font-name-display text-[clamp(34px,8.4vw,64px)] leading-[1.12] px-1">
+              <span className="max-w-full break-words font-bold tracking-[0.015em] text-[#FFFFFF] [text-shadow:0_1px_3px_rgba(0,0,0,0.96),0_3px_14px_rgba(0,0,0,0.86),0_6px_28px_rgba(0,0,0,0.68)]">
+                {currentGroom}
               </span>
-              <span className="sr-only">&amp;</span>
-              <span className="max-w-full break-words">{currentBride}</span>
+              {currentBride && (
+                <>
+                  <span className="amp-editorial my-0.5 block !text-[0.68em] leading-none" aria-hidden="true">
+                    &amp;
+                  </span>
+                  <span className="sr-only">&amp;</span>
+                  <span className="max-w-full break-words">{currentBride}</span>
+                </>
+              )}
             </h1>
           </div>
 
@@ -332,8 +363,27 @@ export const HeroSection: React.FC<{
             }}
           >
             <div className="mx-auto w-full max-w-[780px] border-y border-[var(--rule)] px-3 py-9 sm:px-12 sm:py-16">
-              <p className="caps-tracked tiny-label inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[11px] sm:text-[12px] md:text-[13px] font-medium tracking-[0.22em] sm:tracking-[0.28em] text-[var(--accent)]">
-                <span>You are invited to the {current.label}</span>
+              <p
+                className={`inline-flex flex-wrap items-center justify-center gap-2 sm:gap-3 ${
+                  current.heroSubtitle
+                    ? 'mx-auto max-w-[680px] text-[#1D4B43]'
+                    : 'caps-tracked tiny-label text-[11px] sm:text-[12px] md:text-[13px] font-medium tracking-[0.22em] sm:tracking-[0.28em] text-[var(--accent)]'
+                }`}
+              >
+                <span
+                  className={
+                    current.heroSubtitle
+                      ? 'block font-serif-editorial italic font-medium normal-case text-[17px] sm:text-[20px] md:text-[22px] leading-[1.45] tracking-[0.015em] text-[#1D4B43]'
+                      : ''
+                  }
+                >
+                  {current.heroHost && (
+                    <strong className="mb-1 block font-bold tracking-[0.02em] text-[#143B34] text-[19px] sm:text-[23px] md:text-[25px]">
+                      {current.heroHost}
+                    </strong>
+                  )}
+                  {current.heroSubtitle || `You are invited to the ${current.label}`}
+                </span>
                 {current.urdu && (
                   <span lang="ur" className="pt-1 text-[15px] tracking-normal text-[var(--ink)]">
                     {current.urdu}
@@ -342,11 +392,15 @@ export const HeroSection: React.FC<{
               </p>
               <h1 className="hero-names-stacked mt-4 flex max-w-full flex-col items-center text-center font-name-display text-[clamp(26px,6.8vw,64px)] leading-[1.18] px-2 text-[var(--ink)]">
                 <span className="max-w-full break-words">{currentGroom}</span>
-                <span className="amp-editorial my-0.5 block !text-[0.68em] leading-none" aria-hidden="true">
-                  &amp;
-                </span>
-                <span className="sr-only">&amp;</span>
-                <span className="max-w-full break-words">{currentBride}</span>
+                {currentBride && (
+                  <>
+                    <span className="amp-editorial my-0.5 block !text-[0.68em] leading-none" aria-hidden="true">
+                      &amp;
+                    </span>
+                    <span className="sr-only">&amp;</span>
+                    <span className="max-w-full break-words">{currentBride}</span>
+                  </>
+                )}
               </h1>
               <div className="mx-auto mt-6 flex flex-wrap items-center justify-center gap-2 sm:gap-3 text-[15px] sm:text-[17px] italic text-[var(--ink-soft)]">
                 <span>
@@ -414,8 +468,13 @@ export const DaySection: React.FC<{
             className="mx-auto max-w-[640px] font-serif-editorial text-[clamp(20px,3vw,28px)] font-light italic leading-[1.5] text-[var(--ink-soft)]"
             style={{ textWrap: 'balance' }}
           >
-            Together with their families,{' '}
-            {event.dayIntroNames ? event.dayIntroNames : `${groom} & ${bride}`} {event.inviteLine}{' '}
+            {bride.trim() ? 'Together with their families, ' : 'Together with his family, '}
+            {event.dayIntroNames
+              ? event.dayIntroNames
+              : bride.trim()
+                ? `${groom} & ${bride}`
+                : groom}{' '}
+            {event.inviteLine}{' '}
             <em className="not-italic font-medium text-[var(--ink)]">{event.label}</em>
           </p>
 
@@ -869,13 +928,13 @@ export const InvitationFooter: React.FC<{
   onUpdateFooterName?: (nextFooterName: string) => void;
 }> = ({ config, activeEvent, footerPhoto, footerPhotoAlt, onUpdateFooterName }) => {
   const event = config.events[activeEvent];
-  const resolvedGroom = (event.groom ?? config.groom).trim() || config.groom;
-  const resolvedBride = (event.bride ?? config.bride).trim() || config.bride;
+  const resolvedGroom = (event.groom !== undefined ? event.groom : config.groom).trim();
+  const resolvedBride = (event.bride !== undefined ? event.bride : config.bride).trim();
   const resolvedHashtag = event.hashtag ?? config.hashtag;
   const resolvedPhoto = (footerPhoto ?? '').trim();
   const hasPhoto = resolvedPhoto.length > 0;
 
-  const defaultDisplayName = `${resolvedGroom} & ${resolvedBride}`;
+  const defaultDisplayName = resolvedBride ? `${resolvedGroom} & ${resolvedBride}` : resolvedGroom;
   const rawFooterName = event.footerName ?? config.footerName ?? '';
   const displayName = rawFooterName.trim() || defaultDisplayName;
 
@@ -1014,7 +1073,7 @@ export const InvitationFooter: React.FC<{
           <ResilientImage
             src={resolvedPhoto}
             alt={footerPhotoAlt ?? config.footerPhotoAlt}
-            fallbackTitle={`${resolvedGroom} & ${resolvedBride}`}
+            fallbackTitle={defaultDisplayName}
             className="footer-photo-mask h-full w-full object-cover object-[50%_38%] sm:object-[50%_35%]"
           />
         </figure>
