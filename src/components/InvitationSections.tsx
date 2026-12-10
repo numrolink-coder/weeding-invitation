@@ -468,14 +468,45 @@ export const DaySection: React.FC<{
             className="mx-auto max-w-[640px] font-serif-editorial text-[clamp(20px,3vw,28px)] font-light italic leading-[1.5] text-[var(--ink-soft)]"
             style={{ textWrap: 'balance' }}
           >
-            {bride.trim() ? 'Together with their families, ' : 'Together with his family, '}
-            {event.dayIntroNames
-              ? event.dayIntroNames
-              : bride.trim()
-                ? `${groom} & ${bride}`
-                : groom}{' '}
-            {event.inviteLine}{' '}
-            <em className="not-italic font-medium text-[var(--ink)]">{event.label}</em>
+            {event.dayIntroText ? (
+              (() => {
+                const host = event.heroHost?.trim();
+                const renderWithLabel = (segment: string, keyPrefix: string) => {
+                  const lblIdx = segment.indexOf(event.label);
+                  if (lblIdx === -1) return segment;
+                  return (
+                    <React.Fragment key={keyPrefix}>
+                      {segment.slice(0, lblIdx)}
+                      <em className="not-italic font-medium text-[var(--ink)]">{event.label}</em>
+                      {segment.slice(lblIdx + event.label.length)}
+                    </React.Fragment>
+                  );
+                };
+                if (!host) return renderWithLabel(event.dayIntroText, 'full');
+                const hostIdx = event.dayIntroText.indexOf(host);
+                if (hostIdx === -1) return renderWithLabel(event.dayIntroText, 'full');
+                const beforeHost = event.dayIntroText.slice(0, hostIdx);
+                const afterHost = event.dayIntroText.slice(hostIdx + host.length);
+                return (
+                  <>
+                    {renderWithLabel(beforeHost, 'before')}
+                    <strong className="font-bold text-[var(--ink)]">{host}</strong>
+                    {renderWithLabel(afterHost, 'after')}
+                  </>
+                );
+              })()
+            ) : (
+              <>
+                {bride.trim() ? 'Together with their families, ' : 'Together with his family, '}
+                {event.dayIntroNames
+                  ? event.dayIntroNames
+                  : bride.trim()
+                    ? `${groom} & ${bride}`
+                    : groom}{' '}
+                {event.inviteLine}{' '}
+                <em className="not-italic font-medium text-[var(--ink)]">{event.label}</em>
+              </>
+            )}
           </p>
 
           {/* Editorial Big Date Lockup */}

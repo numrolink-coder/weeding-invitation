@@ -53,6 +53,7 @@ export interface WeddingEventConfig {
   heroHost?: string;
   heroSubtitle?: string;
   dayIntroNames?: string;
+  dayIntroText?: string;
   after?: string;
   heroImage: string;
   heroAlt: string;
@@ -170,6 +171,8 @@ export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
       heroHost: 'Mrs. Ajmal Khattak',
       heroSubtitle: 'Cordially invites you to the Mehndi of her beloved Son',
       dayIntroNames: 'Ahmad Asfand Yar',
+      dayIntroText:
+        'Together with her family, Mrs. Ajmal Khattak invites you to join the Mehndi of her beloved son',
       after: 'reception to follow',
       heroImage: GENERATED_ASSETS.baratHero,
       heroAlt: 'Ahmad Asfand Yar in the garden',
@@ -232,6 +235,8 @@ export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
       heroHost: 'Mrs. Ajmal Khattak',
       heroSubtitle: 'Cordially invites you to the Walima Reception of her beloved Son',
       dayIntroNames: 'Ahmad Asfand Yar',
+      dayIntroText:
+        'Together with her family, Mrs. Ajmal Khattak invites you to join the Walima Reception of her beloved son',
       after: '',
       heroImage: '',
       heroAlt: '',
