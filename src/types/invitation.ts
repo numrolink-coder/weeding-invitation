@@ -184,8 +184,8 @@ export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
         signoff: 'The Family Of Mrs. Ajmal Khattak',
       },
       contact: {
-        name: 'Javed Ahmad',
-        phone: '+92 301 4453382',
+        name: 'Dr. Khurram Farhad Khattak',
+        phone: '+92 333 5245661',
       },
       faq: [
         {
@@ -246,6 +246,10 @@ export const DEFAULT_INVITATION_CONFIG: InvitationConfig = {
       families: {
         ...DEFAULT_FAMILIES_BLESSING,
         signoff: 'The Family of Mrs. Ajmal Khattak',
+      },
+      contact: {
+        name: 'Dr. Khurram Farhad Khattak',
+        phone: '+92 333 5245661',
       },
       faq: [
         {
